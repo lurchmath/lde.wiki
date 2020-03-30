@@ -1,6 +1,6 @@
-## Goals
-
 **This project is undergoing a revision, starting in this documentation, which is still in progress.**
+
+## Abstract
 
 The Lurch Deductive Engine (LDE) will be the computational system at the heart of *Lurch.*  It processes whatever mathematical meaning the user has communicated to the application.  We call that application the client or the user interface (UI).  The primary client will be the browser-based application *Lurch,* in which the LDE will run in one or more background threads.  This wiki specifies how the LDE will function, with some necessary comments about the surrounding client.
 
