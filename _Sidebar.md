@@ -10,5 +10,6 @@ Main sections:
     1. [[Modification]]
     2. [[Interpretation]]
     3. [[Validation]]
+ 6. [[Steps of Work]]
 
 More to come!
