@@ -8,7 +8,7 @@ Main sections:
  4. [[Clients]]
  5. [[Algorithms]]
     1. [[Modification]]
-    2. [[Interpreation]]
+    2. [[Interpretation]]
     3. [[Validation]]
 
 More to come!
