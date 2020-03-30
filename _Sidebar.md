@@ -7,5 +7,8 @@ Main sections:
  3. [[Ordered Trees]]
  4. [[Clients]]
  5. [[Algorithms]]
+    1. [[Modification]]
+    2. [[Interpreation]]
+    3. [[Validation]]
 
 More to come!
