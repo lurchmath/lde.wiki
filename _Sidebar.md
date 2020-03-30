@@ -6,5 +6,6 @@ Main sections:
  2. [[Design Overview]]
  3. [[Ordered Trees]]
  4. [[Clients]]
+ 5. [[Algorithms]]
 
 More to come!
