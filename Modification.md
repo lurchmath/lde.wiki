@@ -1,6 +1,6 @@
 This is the first of the three main algorithms discussed on the [[Algorithms]] page.
 
-### Why this phase exists
+## Why this phase exists
 
 The motivation given on this page assumes the default, $\ll$-order traversal of the IT during interpretation.  That can be overridden in some cases, but we save that anomaly for discussion on the [[Interpretation]] page.  Suffice it to say that the entirety of this section could be rewritten for the more general case in which the order of recursion is not always according to the $\ll$ relation, but we choose to explain things without that full generality, for simplicity.
 
@@ -15,7 +15,7 @@ But in the second case, connections from IMs to their target IEs need not respec
 
 The Modification phase solves this potential logjam by factoring into two halves the way that IMs can impact IEs, and doing the first half before any IEs are interpreted.  The details appear in the remainder of this page.
 
-### Updating connections
+## Updating connections
 
  1. Each IM should implement an `updateConnections()` method, though it may just choose to inherit the default implementation, which is the empty function.
  2. The Modification phase runs the `updateConnections()` methods for all IMs, in an unspecified order.
@@ -26,7 +26,7 @@ IMs may not need to change their list of target IEs in every call of `updateConn
 
 The Modification phase does not actually embed any data into the target IEs; it merely establishes the correct connections in preparation for the next phase.  Then, in the [[Interpretation]] phase, each IE knows exactly what modifies it, so that it can compute its own meaning correctly.  That computation will involve asking each IM that modifies it how that IM impacts the meaning of the IE, and thus IMs need to be prepared to answer such a question.  We explain below how they satisfy that requirement.
 
-### Being ready to embed data
+## Being ready to embed data
 
 As we just saw, the LDE will directly ask each IM, in the Modification phase, to update its connections to IEs.  But the LDE does not ever directly ask IMs to embed any data in IEs; indeed they are not permitted to do so in their `updateConnections()` routines.  This will, however, happen indirectly, as follows.
 
@@ -51,7 +51,7 @@ We might create a subclass `BasicIM` of IM to implement this concept.
 
 But immediately this raises the question, "What if two Basic IMs with differing values for the same key modify the same target?"  That is the simplest example of a larger issue that we address in the following section.
 
-### Resolving conflicts
+## Resolving conflicts
 
 Because one IE $X$ may be the target of many IMs $Y_1,\ldots,Y_n$, we must specify the order in which the `Y[i].updateDataIn(X)` calls will be made, and under what conditions later calls are permitted to overwrite or alter the work of earlier ones.  Let us address each of these questions separately.
 
