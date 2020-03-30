@@ -1,3 +1,9 @@
+## Summary
+
+This project is undergoing a revision, starting in this documentation, which is still in progress.
+
+## Details
+
 This wiki will serve as a documentation center for the LDE, or Lurch Deductive Engine, which is the internals of the Lurch project, and its most important parts.  The current state of affairs is as follows:
 
  * A very old desktop app is available [here](http://lurchmath.org/).  It works fine but doesn't do nearly as much as we eventually want it to be able to do.
