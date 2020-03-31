@@ -14,6 +14,6 @@ Main sections:
     1. [[Labels]]
     2. [[Expressions]]
     3. [[Citations]]
-    4. [[Formulas]]
+    4. [[Rules]]
 
 More to come!
