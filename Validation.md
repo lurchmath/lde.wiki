@@ -19,12 +19,8 @@ The LDE will maintain a global priority queue $V$ of OSs that need to be validat
 Each subclass of OS may define `X.justChanged()` to meet class-specific needs as in the examples above.  But the base OS class's implementation of `justChanged()` will handle the most common needs, including the following.
 
  1. Add $X$ to $V$ iff `X.validate` is a function.
- 1. Add any $Y$ in the scope of $X$ to $V$ iff $Y$ cites $X$ in any way (as a premise, as a reason, or as a grammar for parsing).
-
-    🔴 The above needs updating because citation types need a redesign.
- 1. Add any $Y$ in the scope of $X$ to $V$ iff, up until the most recent interpretation of the IT, $Y$ had cited $X$ in any way (as a premise, as a reason, or as a grammar for parsing), but now no longer does (perhaps because $X$ had a label added or removed, for example).
-
-    🔴 The above needs updating because citation types need a redesign.
+ 1. Add any $Y$ in the scope of $X$ to $V$ iff $Y$ cites $X$ in any way.  (For this item and the next one, see [[Citations]] for details if needed.)
+ 1. Add any $Y$ in the scope of $X$ to $V$ iff, up until the most recent interpretation of the IT, $Y$ had cited $X$ in any way, but now no longer does (perhaps because $X$ had a label added or removed, for example).
  1. Whenever any OS is added to $V$, emit a feedback message saying that its validation is being recomputed.  Clients who wish to communicate this to the user (for example, by showing the validation result as an ellipsis or other temporary indicator) can make use of such feedback.
  1. The default priority assigned to any OS added to $V$ is zero, but the client is free to attach to ISs a validation priority attribute, which interpretation should copy into OSs, and which will be used to override this default.  (The default `justChanged()` respects this convention.)
  1. If an IS has its validation priority set to `null`, this indicates that the client does not want that IS validated right now; its validation is disabled until the user changes that validation priority.  Do not enqueue such OSs into $V$.  (The default `justChanged()` respects this convention.)
@@ -33,9 +29,7 @@ Each subclass of OS may define `X.justChanged()` to meet class-specific needs as
 Interpretation is free to place a `validate` function in whatever subset of the OSs in the OT it likes.  There are several cases to consider here.
 
  1. Some things, such as rules of inference and variable declarations, require syntactic validation only and will therefore not need a semantic validation routine.
- 1. Expressions that cite a reason require a simple validation routine only, one that delegates validation to the cited reason, passing the conclusion expression as parameter.
-
-    🔴 The above needs updating because citation types need a redesign.
+ 1. Expressions that cite a rule require a simple validation routine only, one that delegates validation to the cited rule, passing the conclusion expression as parameter.  (See [[Rules]] for more information.)
  1. Expressions with no cited reason will be treated in accordance with the document settings.
     1. Some documents may stipulate a default reason that will be attached to all such otherwise-unjustified expressions.  (See [[Validation Features]] for details about this and related features.)
     1. Some documents may stipulate that no validation should take place in that case.  This is what happens in desktop *Lurch,* and should perhaps be the default here.
@@ -45,7 +39,7 @@ Interpretation is free to place a `validate` function in whatever subset of the 
 
 Whenever [[Modification]] and [[Interpretation]] are neither running nor pending, the LDE is using that time to dequeue OSs from $V$ (respecting their validation priorities) and validate them.  This is done by calling the `validate()` routine in the OS.  (The LDE will not permit adding to $V$ any OS that does not have a `validate()` routine defined.)  Validation is complete when $V$ is empty and no `validate()` routine is still running.
 
-🔴 The above needs updating for two reasons: first, we now have a candidate default validation routine; second, this makes no mention of that default validation routine's requirement to process all variable declarations first--or could that happen during interpretation?
+🔴 The above needs updating because it makes no mention of the fact that the primary validation algorithm we plan to use requires processing all variable declarations first.  Could that happen during interpretation?
 
 There is no default implementation for `validate()`, but we do specify the function signature and style.  The function is asynchronous and thus accepts as its one parameter a single callback function, which is to be called with no parameters when validation completes.  No parameters are needed because any success or failure messages should be dispatched using the global feedback mechanisms of the LDE itself, rather than the callback.
 
