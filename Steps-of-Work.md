@@ -9,4 +9,4 @@ In each case, we begin by describing how the component will be implemented in th
  * [[Labels]]
  * [[Expressions]]
  * [[Citations]]
- * [[Formulas]]
+ * [[Rules]]
