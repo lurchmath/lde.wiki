@@ -1,1 +1,1 @@
-Not seeing this wiki's math equations?  GitHub doesn't render MathJax by default; [you need a browser plugin like this one](https://chrome.google.com/webstore/detail/mathjax-plugin-for-github/ioemnmodlmafdkllaclgeombjnmnbima/related?hl=en).
+Not seeing typeset math?  GitHub doesn't render MathJax; [try a browser plugin](https://chrome.google.com/webstore/detail/mathjax-plugin-for-github/ioemnmodlmafdkllaclgeombjnmnbima/related?hl=en).
