@@ -11,5 +11,9 @@ Main sections:
     2. [[Interpretation]]
     3. [[Validation]]
  6. [[Steps of Work]]
+    1. [[Labels]]
+    2. [[Expressions]]
+    3. [[Citations]]
+    4. [[Formulas]]
 
 More to come!
