@@ -1,4 +1,4 @@
-This is the second of the three main algorithms discussed on the [[Algorithms]] page.
+This is the second of the four main algorithms discussed on the [[Algorithms]] page.
 
 Recall that the purpose of the Interpretation phase is to convert the IT to the OT.
 
