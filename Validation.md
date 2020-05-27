@@ -39,8 +39,6 @@ Interpretation is free to place a `validate` function in whatever subset of the 
 
 Whenever [[Modification]] and [[Interpretation]] are neither running nor pending, the LDE is using that time to dequeue OSs from $V$ (respecting their validation priorities) and validate them.  This is done by calling the `validate()` routine in the OS.  (The LDE will not permit adding to $V$ any OS that does not have a `validate()` routine defined.)  Validation is complete when $V$ is empty and no `validate()` routine is still running.
 
-🔴 The above needs updating because it makes no mention of the fact that the primary validation algorithm we plan to use requires processing all variable declarations first.  Could that happen during interpretation?
-
 There is no default implementation for `validate()`, but we do specify the function signature and style.  The function is asynchronous and thus accepts as its one parameter a single callback function, which is to be called with no parameters when validation completes.  No parameters are needed because any success or failure messages should be dispatched using the global feedback mechanisms of the LDE itself, rather than the callback.
 
 Validation feedback need not be strictly text.  For example, if premises were auto-discovered by the validation process, the chosen premises might be included among the validation feedback, so that a UI could (for example) show connections from the conclusion to the auto-discovered premises, enabling the user to verify that their intent was captured.
