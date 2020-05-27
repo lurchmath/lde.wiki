@@ -1,4 +1,4 @@
-This is the third of the three main algorithms discussed on the [[Algorithms]] page.
+This is the fourth of the four main algorithms discussed on the [[Algorithms]] page.
 
 Once [[Interpretation]] is complete, the OSs in the OT are ready for the final phase of work shown in the bottom row of the figure on the [[Design Overview]] page, validation.  In this process, the mathematical and/or logical validity of the steps of work in the user's document are judged, and feedback is provided on that validity.  But we do not simply loop through the OT and validate each of its OSs one after the other, because that could be inefficient, for the reasons given below.
 
