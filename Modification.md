@@ -1,4 +1,4 @@
-This is the first of the three main algorithms discussed on the [[Algorithms]] page.
+This is the first of the four main algorithms discussed on the [[Algorithms]] page.
 
 ## Why this phase exists
 
