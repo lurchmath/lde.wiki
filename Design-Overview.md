@@ -9,7 +9,7 @@ The main data structures and algorithms were mentioned briefly in [[Project Goal
 
 Nodes in the IT are Input Structures (ISs).  They are created, removed, or modified when (and only when) the client makes calls to the LDE's API (which will be documented in detail in the API section of the [[Clients]] page).  Thus the IT is indirectly created from user input, as interpreted by the client, and neither created nor modified in any other way.  The LDE creates the OT from the nodes in the IT using the multi-step process shown in the figure above and covered in detail on the [[Algorithms]] page.
 
-The IT should be therefore thought of as ``what the user said,'' and the OT as ``what the user meant.''  You might think of them, therefore, as a syntax tree (IT) and a semantics tree (OT).  Interpretation, as described on the [[Algorithms]] page, is the process of converting from syntax to semantics.
+The IT should be therefore thought of as "what the user said," and the OT as "what the user meant."  You might think of them, therefore, as a syntax tree (IT) and a semantics tree (OT).  Interpretation, as described on the [[Algorithms]] page, is the process of converting from syntax to semantics.
 
 ISs come in two subclasses, Input Expressions (IEs) and Input Modifiers (IMs).  IEs are interpreted into meaningful content in the OT and IMs are not.  Rather, IMs modify the manner in which IEs are interpreted.  They are processed in the first phase of the three-step process shown in the bottom row of the above figure, a phase called Modification, in which the LDE calls the `updateConnections()` routine in every IM; this guarantees that IMs are connected to the correct target IEs.
 
