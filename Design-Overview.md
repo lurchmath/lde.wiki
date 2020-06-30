@@ -3,7 +3,7 @@ This section gives a bit more detail about the internal structure of the LDE tha
 
 The main data structures and algorithms were mentioned briefly in [[Project Goals]], and are illustrated in the figure below.  As you can see from the figure, the LDE consists mainly of two data structures, an Input Tree (IT) and and Output Tree (OT).  The remainder of this page gives high-level explanations of them and their associated algorithms.
 
-![LDE architecture diagram](https://i.imgur.com/EgudNOo.png)
+![Illustration of the sequence of LDE algorithms](https://i.imgur.com/MabC4P2.png)
 
 ## Input Tree
 
