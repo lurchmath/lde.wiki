@@ -55,7 +55,7 @@ Consider the same Structure hierarchy in Example 1, but with two modifications, 
        * An Output Structure $S_5$
           * A Declaration $S_6$ of the identifiers $w,x$ as variables
     * A Declaration $S_7$ of the identifiers $w,x$ as constants
-    * An Output Expression, $\forall x, x+1>x$
+    * An Output Expression, $\forall x, x+1>x$ ⬅️ 
 
 All Declarations would be marked valid or invalid in exactly the same way as they were in Example 1, with one exception:  The declaration of $z$ in $S_2$ in Example 2 is *invalid,* because the appearance of $z$ free in $S_3$ implicitly declares $z$ as a variable throughout the entire interior of $S_1$, even before $S_2$ begins.  Although $x$ also appears in $S_3$, it does not appear free.  (We will discuss $S_8$ later.)
 
