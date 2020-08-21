@@ -8,7 +8,7 @@ An expression is a mathematical formula, statement, or any of the other common b
 | $\vec Q_2=\vec Q_1+\big(\vec P_1(1)-\vec P_1(0)\big)$ | $\vec Q_2=\vec Q_1+\big(\vec P_1(1)-\vec P_1(0)\big)$ |
 | If you know $P$ and $Q$, you can conclude $P$. | $P$ and $Q\hspace{1cm}P$ |
 
-$$ Expressions in the OT
+## Expressions in the OT
 
 In the OT an Output Expression (OE) is a particular subclass of OS that provides an "OpenMath type" field, which will be one of the standard [OpenMath data types](https://www.openmath.org/standard/om20-2019-07-01/omstd20.html#sec_omabs) (`OMBind`, `OMSym`, `OMVar`, etc.).  The OE subclass also provides a function that will convert any instance into the form typically used by the [`openmath-js` library](https://github.com/lurchmath/openmath-js), and vice versa, which is important because that alternate form is used by some of the essential packages on which we wish to build the LDE, including packages for parsing and [matching](https://github.com/lurchmath/second-order-matching).
 
