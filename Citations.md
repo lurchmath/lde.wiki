@@ -29,7 +29,7 @@ One way to store citation data in an IE is using a set of JSON objects that at l
 ```
 IEs who have such data should copy them over faithfully to corresponding OSs during interpretation.
 
-This method of storing citations in an IE could also be brought about by an IM's placing the data into the IE.  Recall the details of [[Modifiers]], including the `updateDataIn()` routine which lets IMs place data into IEs.
+This method of storing citations in an IE could also be brought about by an IM's placing the data into the IE.  Recall the details of [[Modification]], including the `updateDataIn()` routine which lets IMs place data into IEs.
 
 But a user may construct a step of work $W$ that cites premises $P_1,\ldots,P_n$ and might directly connect $P_1\to W,\ldots,P_n\to W$ in the client, to show that relationship, in clients that support such an interface.  The client would then naturally record those connections in the IT, which is a second way to store citation data in the IT.  Interpretation should faithfully copy such data into the OT.
 
