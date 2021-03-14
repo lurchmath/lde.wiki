@@ -15,22 +15,23 @@ We do not fully specify what the interior configuration of a Declaration Structu
 Let us consider an example Structure hierarchy containing several declarations.
  * The document root
     * An Output Structure $S_1$
-       * A Declaration $S_2$ of identifiers $x,y,z$ as variables
-       * An Output Structure $S_3$
-       * A Declaration $S_4$ of the identifier $c$ as a constant
-       * An Output Structure $S_5$
-          * A Declaration $S_6$ of the identifiers $w,x$ as variables
-    * A Declaration $S_7$ of the identifiers $w,x$ as constants
+       * An Output Structure $S_2$
+       * A Declaration $S_3$ of identifiers $x,y,z$ as variables
+       * An Output Structure $S_4$
+       * A Declaration $S_5$ of the identifier $c$ as a constant
+       * An Output Structure $S_6$
+          * A Declaration $S_7$ of the identifiers $w,x$ as variables
+    * A Declaration $S_8$ of the identifiers $w,x$ as constants
 
-The Declaration of $x$ in $S_2$ is valid, because there are no declarations preceding it.  Thus the scope of the variable $x$ begins at $S_2$ and continues to the end of $S_1$, including covering $S_3$, $S_4$, $S_5$, and $S_6$, but not $S_7$.  The same holds for the declarations of $y$ and $z$ in $S_2$.
+The Declaration of $x$ in $S_3$ is valid, because there are no declarations preceding it.  Thus the scope of the variable $x$ begins at $S_3$ and continues to the end of $S_1$, including covering $S_3$, $S_4$, $S_5$, $S_6$, and $S_7$, but not $S_8$.  The same holds for the declarations of $y$ and $z$ in $S_2$.
 
-The Declaration of $c$ in $S_4$ is valid, because the declaration preceding it does not declare $c$, thus $c$ is undeclared immediately before $S_4$.  The scope of the declaration of $c$ lasts from there to the end of $S_1$, thus including $S_5$ and $S_6$, but not $S_7$.
+The Declaration of $c$ in $S_5$ is valid, because the declaration preceding it does not declare $c$, thus $c$ is undeclared immediately before $S_5$.  The scope of the declaration of $c$ lasts from there to the end of $S_1$, thus including $S_5$, $S_6$, and $S_7$, but not $S_8$.
 
-The Declaration of $w$ in $S_6$ is valid for the same reason as the previous.  Its scope is only $S_6$ itself, since it has no later siblings.
+The Declaration of $w$ in $S_7$ is valid for the same reason as the previous.  Its scope is only $S_7$ itself, since it has no later siblings.
 
-The Declaration of $x$ in $S_6$ is invalid, because $S_2$ already declared $x$ and is accessible to $S_6$, written $S_2\prec S_6$.
+The Declaration of $x$ in $S_7$ is invalid, because $S_3$ already declared $x$ and is accessible to $S_7$, written $S_3\prec S_7$.
 
-Both declarations in $S_7$ are valid because, although the identifiers in question were declared in some earlier $S_i\ll S_7$, they were not declared in any $S_i\prec S_7$.  The scope of each declaration is just $S_7$.
+Both declarations in $S_8$ are valid because, although the identifiers in question were declared in some earlier $S_i\ll S_8$, they were not declared in any $S_i\prec S_8$.  The scope of each declaration is just $S_8$.
 
 ## Explicit and Implicit
 
@@ -46,18 +47,21 @@ It may help to view implicit declarations as if they were invisible explicit dec
 
 ### Example 2
 
-Consider the same Structure hierarchy in Example 1, but with two modifications, marked with arrows below.
+Consider the same Structure hierarchy in Example 1, but with three modifications, marked with arrows below.
  * The document root
     * An Output Structure $S_1$
-       * A Declaration $S_2$ of identifiers $x,y,z$ as variables
-       * An Output Expression $S_3$, the equation $\forall x,z>x$ ⬅️ 
-       * A Declaration $S_4$ of the identifier $c$ as a constant
-       * An Output Structure $S_5$
-          * A Declaration $S_6$ of the identifiers $w,x$ as variables
-    * A Declaration $S_7$ of the identifiers $w,x$ as constants
-    * An Output Expression, $\forall x, x+1>x$ ⬅️ 
+       * An Output Expression $S_2$, the statement $\forall x,z>x$ ⬅️ 
+       * A Declaration $S_3$ of identifiers $x,y,z$ as variables
+       * An Output Expression $S_4$, the equation $2+k=15$ ⬅️ 
+       * A Declaration $S_5$ of the identifier $c$ as a constant
+       * An Output Structure $S_6$
+          * A Declaration $S_7$ of the identifiers $w,x$ as variables
+    * A Declaration $S_8$ of the identifiers $w,x$ as constants
+    * An Output Expression $S_9$, $\forall x, x+1>x$ ⬅️ 
 
-All Declarations would be marked valid or invalid in exactly the same way as they were in Example 1, with one exception:  The declaration of $z$ in $S_2$ in Example 2 is *invalid,* because the appearance of $z$ free in $S_3$ implicitly declares $z$ as a variable throughout the entire interior of $S_1$, even before $S_2$ begins.  Although $x$ also appears in $S_3$, it does not appear free.  (We will discuss $S_8$ later.)
+All Declarations would be marked valid or invalid in exactly the same way as they were in Example 1, with one exception:  The declaration of $z$ in $S_3$ in Example 2 is *invalid,* because the appearance of $z$ free in $S_2$ implicitly declares $z$ as a variable throughout the entire interior of $S_1$, even before $S_2$ begins.  Although $x$ also appears in $S_2$, it does not appear free.  If $S_2$ had, instead, appeared after $S_3$, it would not have been an implicit declaration of $z$ because $z$ would already have been declared.
+
+There is no change to how $S_8$ is validated because the only changes have been to scopes sitting inside $S_1$, and $S_8$ is outside of $S_1$.  The expression $S_9$ does not contain any declarations or free variables.
 
 Note that an implicit variable declaration can never be invalid.  Furthermore, if a structure $S$ has a child $C$ containing $x$ free and a grandchild $G$ containing $x$ free, with $G$ not inside of $C$, then the scope of $x$ is the entire interior of $S$, regardless of whether $C\ll G$ or $G\ll C$.  That is, implicit declarations never conflict with one another.
 
@@ -82,12 +86,14 @@ If we marked all scopes according to these rules in the Structure hierarchy show
 | Structure | Implicit Declarations | Declaration Failures | Binding Failures |
 |-----------|-----------------------|----------------------|------------------|
 | $S_1$     | `[ "z" ]`             | `[ ]`                | `[ ]`            |
-| $S_2$     | `[ ]`                 | `[ "z" ]`            | `[ ]`            |
-| $S_3$     | `[ ]`                 | `[ ]`                | `[ ]`            |
+| $S_2$     | `[ ]`                 | `[ ]`                | `[ ]`            |
+| $S_3$     | `[ ]`                 | `[ "z" ]`            | `[ ]`            |
 | $S_4$     | `[ ]`                 | `[ ]`                | `[ ]`            |
 | $S_5$     | `[ ]`                 | `[ ]`                | `[ ]`            |
-| $S_6$     | `[ ]`                 | `[ "w" ]`            | `[ ]`            |
-| $S_7$     | `[ ]`                 | `[ ]`                | `[ "x" ]`        |
+| $S_6$     | `[ ]`                 | `[ ]`                | `[ ]`            |
+| $S_7$     | `[ ]`                 | `[ "x" ]`            | `[ ]`            |
+| $S_8$     | `[ ]`                 | `[ ]`                | `[ ]`            |
+| $S_9$     | `[ ]`                 | `[ ]`                | `[ "x" ]`        |
 
 We say that a structure "successfully declares" or "successfully" binds an identifier if it attempts to declare it and that attempt is not marked as a failure by the marking procedure given above.
 
