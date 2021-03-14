@@ -28,7 +28,7 @@ The Declaration of $c$ in $S_4$ is valid, because the declaration preceding it d
 
 The Declaration of $w$ in $S_6$ is valid for the same reason as the previous.  Its scope is only $S_6$ itself, since it has no later siblings.
 
-The Declaration of $x$ in $S_6$ is invalid, because $S_2$ already declared $x$ and is accessible to $S_6$, written $S_6\prec S_2$.
+The Declaration of $x$ in $S_6$ is invalid, because $S_2$ already declared $x$ and is accessible to $S_6$, written $S_2\prec S_6$.
 
 Both declarations in $S_7$ are valid because, although the identifiers in question were declared in some earlier $S_i\ll S_7$, they were not declared in any $S_i\prec S_7$.  The scope of each declaration is just $S_7$.
 
