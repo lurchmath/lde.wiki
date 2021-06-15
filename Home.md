@@ -1,4 +1,10 @@
+## Under Construction
+
 **This project is undergoing a revision, starting in this documentation, which is still in progress.**
+
+**While much of the content of this wiki will still apply after the revision, much of it will not.**
+
+In short, you should ignore the wiki for now.  It will be updated later once the revision has made more progress.
 
 ## Abstract
 
